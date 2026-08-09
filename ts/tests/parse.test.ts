@@ -4,6 +4,7 @@ import {
   rgb,
   hex,
   hsl,
+  hsb,
   int,
   css,
   grayscale,
@@ -185,6 +186,61 @@ describe("hsl()", () => {
   it("defaults alpha to 1", () => {
     const c = hsl(0, 100, 50);
     expect(c.alpha).toBe(1);
+  });
+});
+
+describe("hsb()", () => {
+  it("creates pure red from hsb(0, 100, 100)", () => {
+    const c = hsb(0, 100, 100);
+    expect(c.red).toBe(255);
+    expect(c.green).toBe(0);
+    expect(c.blue).toBe(0);
+  });
+
+  it("creates white from hsb(0, 0, 100)", () => {
+    const c = hsb(0, 0, 100);
+    expect(c.red).toBe(255);
+    expect(c.green).toBe(255);
+    expect(c.blue).toBe(255);
+  });
+
+  it("creates black from hsb(0, 0, 0)", () => {
+    const c = hsb(0, 0, 0);
+    expect(c.red).toBe(0);
+    expect(c.green).toBe(0);
+    expect(c.blue).toBe(0);
+  });
+
+  it("creates a color from HSB with alpha", () => {
+    const c = hsb(240, 100, 100, 0.5);
+    expect(c.red).toBe(0);
+    expect(c.green).toBe(0);
+    expect(c.blue).toBe(255);
+    expect(c.alpha).toBe(0.5);
+  });
+
+  it("defaults alpha to 1", () => {
+    expect(hsb(0, 100, 100).alpha).toBe(1);
+  });
+
+  it("is distinct from hsl() for the same channel values", () => {
+    const fromHsb = hsb(120, 70, 90);
+    const fromHsl = hsl(120, 70, 90);
+    expect(fromHsb.toHex()).not.toBe(fromHsl.toHex());
+  });
+
+  it("round-trips through the .hsb getter", () => {
+    for (const [h, s, b] of [
+      [0, 100, 100],
+      [120, 70, 90],
+      [240, 50, 60],
+      [300, 25, 40],
+    ] as const) {
+      const got = hsb(h, s, b).hsb;
+      expect(got.h).toBeCloseTo(h, 0);
+      expect(got.s).toBeCloseTo(s, 0);
+      expect(got.b).toBeCloseTo(b, 0);
+    }
   });
 });
 

@@ -36,6 +36,7 @@ import kleur from "@driangle/kleur";
 kleur.rgb(255, 102, 0);
 kleur.hex("#ff6600");
 kleur.hsl(30, 100, 50);
+kleur.hsb(30, 100, 100);
 kleur.css("rgb(255, 102, 0)");
 kleur.random();
 ```
@@ -95,6 +96,32 @@ Create a color from HSL values with optional alpha.
 
 ```ts
 const orange = kleur.hsl(30, 100, 50);
+```
+
+## hsb
+
+```ts
+hsb(h: number, s: number, b: number, a?: number): Color
+```
+
+Create a color from HSB/HSV values with optional alpha.
+
+| Param | Range |
+|-------|-------|
+| `h` | 0-360 (degrees) |
+| `s` | 0-100 (percent) |
+| `b` | 0-100 (percent, brightness) |
+| `a` | 0-1 (default `1`) |
+
+```ts
+const orange = kleur.hsb(30, 100, 100);
+```
+
+HSB is not the same model as HSL — the same numbers produce different colors:
+
+```ts
+kleur.hsb(120, 70, 90).toHex(); // #45e645
+kleur.hsl(120, 70, 90).toHex(); // #d4f7d4
 ```
 
 ## int

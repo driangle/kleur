@@ -15,6 +15,7 @@ import {
   rgb,
   hex,
   hsl,
+  hsb,
   int,
   css,
   grayscale,
@@ -67,6 +68,7 @@ export interface KleurApi {
   rgb: typeof rgb;
   hex: typeof hex;
   hsl: typeof hsl;
+  hsb: typeof hsb;
   int: typeof int;
   css: typeof css;
   grayscale: typeof grayscale;
@@ -133,6 +135,7 @@ const kleur = kleurFactory as KleurFn;
 kleur.rgb = rgb;
 kleur.hex = hex;
 kleur.hsl = hsl;
+kleur.hsb = hsb;
 kleur.int = int;
 kleur.css = css;
 kleur.grayscale = grayscale;

@@ -2,6 +2,7 @@ import { Color, registerResolver } from "./color.js";
 import { ParseError } from "./errors.js";
 import { parseCssFunction, parseNumericToken } from "./css-function.js";
 import { hslToRgb } from "./hsl.js";
+import { hsbToRgb } from "./hsb.js";
 import { CSS_COLORS } from "./css-color-data.js";
 
 /**
@@ -66,6 +67,14 @@ export function hex(hex: string): Color {
 export function hsl(h: number, s: number, l: number, a?: number): Color {
   const { r, g, b } = hslToRgb(h, s, l);
   return new Color(r, g, b, a);
+}
+
+/**
+ * Create a color from HSB/HSV values with optional alpha.
+ */
+export function hsb(h: number, s: number, b: number, a?: number): Color {
+  const { r, g, b: blue } = hsbToRgb(h, s, b);
+  return new Color(r, g, blue, a);
 }
 
 /**
