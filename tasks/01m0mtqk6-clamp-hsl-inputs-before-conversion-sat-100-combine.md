@@ -7,6 +7,7 @@ effort: small
 dependencies: []
 tags: ["bug", "color-math"]
 created_at: 2026-08-22
+phase: core
 ---
 
 # Clamp HSL inputs before conversion: sat>100 combined with negative lightness yields non-black
