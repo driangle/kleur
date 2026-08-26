@@ -1,13 +1,14 @@
 ---
 id: "01m0mtqk6"
 title: "Clamp HSL inputs before conversion: sat>100 combined with negative lightness yields non-black"
-status: pending
+status: completed
 priority: low
 effort: small
 dependencies: []
 tags: ["bug", "color-math"]
 created_at: 2026-08-22
 phase: core
+completed_at: 2026-08-26
 ---
 
 # Clamp HSL inputs before conversion: sat>100 combined with negative lightness yields non-black
@@ -37,10 +38,10 @@ signal-driven channels).
 
 ## Tasks
 
-- [ ] Clamp/wrap h, s, l (and alpha) to their domains at the top of the HSL→RGB conversion, before any math
-- [ ] Audit `hsb()` for the same post-hoc-clamp pattern and fix if present
-- [ ] Add unit tests for the degenerate combinations: `hsl(40, 150, -10)` → black, `hsl(40, 150, 110)` → white, `hsl(40, 150, 50)` ≡ `hsl(40, 100, 50)`, negative hue wrap
-- [ ] Confirm no behavior change for all in-range inputs (existing test vectors still pass)
+- [x] Clamp/wrap h, s, l (and alpha) to their domains at the top of the HSL→RGB conversion, before any math
+- [x] Audit `hsb()` for the same post-hoc-clamp pattern and fix if present
+- [x] Add unit tests for the degenerate combinations: `hsl(40, 150, -10)` → black, `hsl(40, 150, 110)` → white, `hsl(40, 150, 50)` ≡ `hsl(40, 100, 50)`, negative hue wrap
+- [x] Confirm no behavior change for all in-range inputs (existing test vectors still pass)
 
 ## Acceptance Criteria
 

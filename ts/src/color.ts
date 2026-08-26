@@ -10,11 +10,8 @@ import type {
   KleurValue,
   BlendMode,
 } from "./types.js";
-import {
-  InvalidChannelError,
-  InvalidCountError,
-  MissingRegistrationError,
-} from "./errors.js";
+import { InvalidCountError, MissingRegistrationError } from "./errors.js";
+import { clampByte, clampAlpha, clampHue, clampPercent } from "./clamp.js";
 import type { Palette } from "./palette.js";
 
 function validateCount(count: number): void {
@@ -22,17 +19,6 @@ function validateCount(count: number): void {
     throw new InvalidCountError(count);
   }
 }
-
-const clampByte = (v: number): number => {
-  if (!Number.isFinite(v)) throw new InvalidChannelError("byte", v);
-  return Math.round(Math.min(255, Math.max(0, v)));
-};
-const clampAlpha = (v: number): number => {
-  if (!Number.isFinite(v)) throw new InvalidChannelError("alpha", v);
-  return Math.min(1, Math.max(0, v));
-};
-const clampHue = (v: number): number => ((v % 360) + 360) % 360;
-const clampPercent = (v: number): number => Math.min(100, Math.max(0, v));
 
 // Registration pattern: breaks circular deps by having dependent modules
 // register their functions at import time. See parse.ts, blend.ts, palette.ts.

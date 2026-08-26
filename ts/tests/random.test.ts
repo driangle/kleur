@@ -19,7 +19,12 @@ describe("random()", () => {
 
   it("respects hue: 'warm' constraint", () => {
     for (let i = 0; i < ITERATIONS; i++) {
-      const c = random({ hue: "warm" });
+      // Use high saturation so hue is meaningful after round-trip
+      const c = random({
+        hue: "warm",
+        saturation: [50, 100],
+        lightness: [30, 70],
+      });
       const h = c.hue;
       // Warm: 0-90 or 330-360 (with tolerance for HSL round-trip)
       const isWarm = h <= 91 || h >= 329;

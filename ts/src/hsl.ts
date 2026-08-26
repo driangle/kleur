@@ -5,6 +5,8 @@
  * HSL channels: h 0-360, s 0-100, l 0-100
  */
 
+import { clampHue, clampPercent } from "./clamp.js";
+
 export function rgbToHsl(
   r: number,
   g: number,
@@ -41,13 +43,18 @@ export function rgbToHsl(
   };
 }
 
+/**
+ * Inputs are clamped to their domains (h wrapped 0-360, s and l 0-100) before
+ * any math. Clamping the resulting RGB instead is not equivalent: degenerate
+ * combinations such as s > 100 with l < 0 leave a channel slightly positive.
+ */
 export function hslToRgb(
   h: number,
   s: number,
   l: number,
 ): { r: number; g: number; b: number } {
-  const sn = s / 100;
-  const ln = l / 100;
+  const sn = clampPercent(s) / 100;
+  const ln = clampPercent(l) / 100;
 
   if (sn === 0) {
     const gray = Math.round(ln * 255);
@@ -66,7 +73,7 @@ export function hslToRgb(
 
   const q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
   const p = 2 * ln - q;
-  const hn = h / 360;
+  const hn = clampHue(h) / 360;
 
   return {
     r: Math.round(hue2rgb(p, q, hn + 1 / 3) * 255),

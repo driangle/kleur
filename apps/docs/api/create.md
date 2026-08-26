@@ -94,8 +94,15 @@ Create a color from HSL values with optional alpha.
 | `l` | 0-100 (percent) |
 | `a` | 0-1 (default `1`) |
 
+Out-of-range inputs are clamped to their domains before conversion, never rejected: `h` wraps modulo 360, `s` and `l` clamp to 0-100, and `a` clamps to 0-1.
+
 ```ts
 const orange = kleur.hsl(30, 100, 50);
+
+kleur.hsl(-30, 100, 50); // same as hsl(330, 100, 50)
+kleur.hsl(40, 150, 50); // same as hsl(40, 100, 50)
+kleur.hsl(40, 100, -10); // black
+kleur.hsl(40, 100, 110); // white
 ```
 
 ## hsb
@@ -112,6 +119,8 @@ Create a color from HSB/HSV values with optional alpha.
 | `s` | 0-100 (percent) |
 | `b` | 0-100 (percent, brightness) |
 | `a` | 0-1 (default `1`) |
+
+As with `hsl()`, out-of-range inputs are clamped before conversion: `h` wraps modulo 360, `s` and `b` clamp to 0-100, and `a` clamps to 0-1.
 
 ```ts
 const orange = kleur.hsb(30, 100, 100);

@@ -1,7 +1,7 @@
 ---
 title: "Fix flaky random() warm hue test"
 id: "01kzkrt0a"
-status: pending
+status: in-progress
 priority: low
 type: bug
 tags: ["test", "random", "flaky"]
