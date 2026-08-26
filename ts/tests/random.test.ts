@@ -2,6 +2,22 @@ import { describe, it, expect } from "vitest";
 import { random } from "../src/random.js";
 
 const ITERATIONS = 50;
+const SEEDS = 20;
+
+/**
+ * Deterministic RNG (mulberry32) so the hue sweeps below cannot flake.
+ * `random()` accepts any `() => number` in `[0, 1)`, same contract as `Math.random`.
+ */
+function seededRng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 describe("random()", () => {
   it("returns a valid color with no options", () => {
@@ -17,33 +33,33 @@ describe("random()", () => {
     }
   });
 
+  // Hue is only recoverable from the rounded RGB channels when the color is not
+  // near-gray, near-black, or near-white, so these sweeps pin saturation and
+  // lightness away from those degenerate ranges. Unconstrained draws read back
+  // an arbitrary hue and say nothing about randomHue().
+  const VIVID = { saturation: [50, 100], lightness: [30, 70] } as const;
+
   it("respects hue: 'warm' constraint", () => {
-    for (let i = 0; i < ITERATIONS; i++) {
-      // Use high saturation so hue is meaningful after round-trip
-      const c = random({
-        hue: "warm",
-        saturation: [50, 100],
-        lightness: [30, 70],
-      });
-      const h = c.hue;
-      // Warm: 0-90 or 330-360 (with tolerance for HSL round-trip)
-      const isWarm = h <= 91 || h >= 329;
-      expect(isWarm).toBe(true);
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const rng = seededRng(seed);
+      for (let i = 0; i < ITERATIONS; i++) {
+        const h = random({ hue: "warm", ...VIVID, rng }).hue;
+        // Warm: 0-90 or 330-360 (with tolerance for HSL round-trip)
+        const isWarm = h <= 91 || h >= 329;
+        expect(isWarm, `seed=${seed} draw=${i} h=${h}`).toBe(true);
+      }
     }
   });
 
   it("respects hue: 'cool' constraint", () => {
-    for (let i = 0; i < ITERATIONS; i++) {
-      // Use high saturation so hue is meaningful after round-trip
-      const c = random({
-        hue: "cool",
-        saturation: [50, 100],
-        lightness: [30, 70],
-      });
-      const h = c.hue;
-      // Cool: 90-330 (HSL round-trip can shift hue by a few degrees)
-      expect(h).toBeGreaterThanOrEqual(85);
-      expect(h).toBeLessThanOrEqual(335);
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const rng = seededRng(seed);
+      for (let i = 0; i < ITERATIONS; i++) {
+        const h = random({ hue: "cool", ...VIVID, rng }).hue;
+        // Cool: 90-330 (HSL round-trip can shift hue by a few degrees)
+        expect(h, `seed=${seed} draw=${i}`).toBeGreaterThanOrEqual(85);
+        expect(h, `seed=${seed} draw=${i}`).toBeLessThanOrEqual(335);
+      }
     }
   });
 

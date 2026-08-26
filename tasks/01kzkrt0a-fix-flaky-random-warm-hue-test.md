@@ -1,13 +1,14 @@
 ---
 title: "Fix flaky random() warm hue test"
 id: "01kzkrt0a"
-status: in-progress
+status: completed
 priority: low
 type: bug
 tags: ["test", "random", "flaky"]
 created: "2026-08-09"
 phase: polish
 effort: small
+completed_at: 2026-08-26
 ---
 
 # Fix flaky random() warm hue test
@@ -50,10 +51,10 @@ Prefer the test-only fix unless the guarantee is intended, per KISS.
 
 ## Tasks
 
-- [ ] Reproduce with a seeded `rng` so the failure is deterministic
-- [ ] Apply the chosen fix
-- [ ] Re-run the suite 10+ times (or with a seeded RNG sweep) to confirm stability
-- [ ] Run `make check`
+- [x] Reproduce with a seeded `rng` so the failure is deterministic
+- [x] Apply the chosen fix
+- [x] Re-run the suite 10+ times (or with a seeded RNG sweep) to confirm stability
+- [x] Run `make check`
 
 ## Acceptance Criteria
 
